@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Léo — Coiffeur</title>
+<meta name="description" content="Salon de coiffure : coupe, barbe, couleur. Adresse, horaires, tarifs.">
+<meta name="theme-color" content="#101210">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#101210; --panel:#171a15; --cream:#f4eee2; --soft:#cfc7b6; --muted:#9b9486;
+  --accent:#c8963e; --line:rgba(244,238,226,.13);
+  --serif:"Cormorant Garamond","Times New Roman",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.55}
+a{color:inherit}
+
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 5vw;background:rgba(16,18,16,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.35rem;font-weight:600;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.brand-mark{color:var(--accent);font-size:.75em}
+nav{display:none;gap:28px;font-size:.9rem}
+nav a{text-decoration:none;color:var(--soft);opacity:.85}
+nav a:hover{opacity:1;color:var(--cream)}
+@media(min-width:820px){nav{display:flex}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s ease,opacity .15s ease}
+.btn:active{transform:scale(.97)}
+.btn-accent{background:var(--accent);color:#15120b}
+.btn-ghost{border-color:var(--line);color:var(--cream);background:rgba(255,255,255,.04)}
+.btn-small{padding:9px 18px;font-size:.85rem}
+
+.hero{position:relative;min-height:90vh;min-height:90svh;display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(120% 90% at 70% 10%,rgba(200,150,62,.22),transparent 60%),linear-gradient(160deg,#1c1f19,#0d0f0c)}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.58}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,16,.2) 0%,rgba(16,18,16,.55) 45%,rgba(16,18,16,.97) 100%)}
+.hero-inner{position:relative;z-index:1;width:100%;max-width:1100px;margin:0 auto;padding:120px 6vw 64px}
+.eyebrow{text-transform:uppercase;letter-spacing:.3em;font-size:.7rem;color:var(--accent);font-weight:600}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(3rem,11vw,6.4rem);line-height:.92;letter-spacing:-.01em;margin:14px 0 18px}
+.hero-sub{font-size:clamp(1.02rem,2.2vw,1.25rem);color:var(--soft);max-width:34ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-note{margin-top:22px;font-size:.78rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+
+.section{padding:88px 0}
+.section-alt{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 6vw}
+.kicker{text-transform:uppercase;letter-spacing:.3em;font-size:.7rem;color:var(--accent);font-weight:600;margin-bottom:10px}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,5.5vw,3.1rem);line-height:1.02;letter-spacing:-.01em;margin-bottom:36px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px}
+.card{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:20px;padding:22px 22px 24px;display:flex;flex-direction:column}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.card h3{font-family:var(--serif);font-size:1.45rem;font-weight:600;letter-spacing:.01em}
+.prix{color:var(--accent);font-weight:600;font-size:1.05rem;white-space:nowrap}
+.duree{margin-top:2px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.desc{margin-top:10px;font-size:.94rem;color:var(--soft);line-height:1.55}
+.mention{margin-top:26px;font-size:.85rem;color:var(--muted)}
+
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.galerie img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:20px;background:#222}
+
+.infos{display:grid;grid-template-columns:1fr;gap:48px}
+@media(min-width:820px){.infos{grid-template-columns:1.1fr .9fr;gap:64px}}
+.adresse{font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.1rem);line-height:1.25;margin-bottom:26px;color:var(--cream)}
+.horaires{list-style:none;border-top:1px solid var(--line)}
+.horaires li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.98rem;color:var(--soft)}
+.horaires li.today{color:var(--cream);font-weight:600}
+.horaires li.today span:last-child{color:var(--accent)}
+.mentions{margin-top:34px;font-size:.78rem;color:var(--muted);letter-spacing:.04em}
+
+.avis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.avis-card{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:20px;padding:26px}
+.avis-card p{font-family:var(--serif);font-size:1.35rem;line-height:1.35;color:var(--cream)}
+.avis-card span{display:block;margin-top:16px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:30px 6vw;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.82rem;color:var(--muted)}
+footer a{text-decoration:none}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <a class="brand" href="#top"><span class="brand-mark">&#9670;</span><span data-bind="nom"></span></a>
+  <nav>
+    <a href="#prestations">Prestations</a>
+    <a href="#galerie">R&eacute;alisations</a>
+    <a href="#infos">Infos</a>
+    <a href="#avis">Avis</a>
+  </nav>
+  <a class="btn btn-accent btn-small" data-bind-href="tel">Appeler</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-inner">
+      <p class="eyebrow" data-bind="metier"></p>
+      <h1 data-bind="nom"></h1>
+      <p class="hero-sub" data-bind="slogan"></p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" data-bind-href="tel">Appeler le salon</a>
+        <a class="btn btn-ghost" data-bind-href="whatsapp" target="_blank" rel="noopener">&Eacute;crire sur WhatsApp</a>
+      </div>
+      <p class="hero-note" data-bind="note"></p>
+    </div>
+  </section>
+
+  <section class="section" id="prestations">
+    <div class="wrap">
+      <p class="kicker">Tarifs</p>
+      <h2>Prestations &amp; prix</h2>
+      <div class="cards" id="prestations-list"></div>
+      <p class="mention" data-bind="mentionPrix"></p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="galerie">
+    <div class="wrap">
+      <p class="kicker">R&eacute;alisations</p>
+      <h2>Un aper&ccedil;u du salon</h2>
+      <div class="galerie" id="galerie-list"></div>
+    </div>
+  </section>
+
+  <section class="section" id="infos">
+    <div class="wrap infos">
+      <div>
+        <p class="kicker">Infos pratiques</p>
+        <h2>Venir au salon</h2>
+        <p class="adresse" data-bind="adresse"></p>
+        <a class="btn btn-ghost" data-bind-href="maps" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+        <p class="mentions" data-bind="mentions"></p>
+      </div>
+      <div>
+        <p class="kicker">Horaires</p>
+        <ul class="horaires" id="horaires-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="avis">
+    <div class="wrap">
+      <p class="kicker">Avis clients</p>
+      <h2>Ce qu&rsquo;ils en disent</h2>
+      <div class="avis-grid" id="avis-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span data-bind="nom"></span>
+  <span data-bind="adresse"></span>
+  <a data-bind-href="tel" data-bind="telephone"></a>
+</footer>
+
+<script>
+/* ==================================================================
+   CONFIG : tout ce que tu peux changer est ici.
+   Modifie le texte entre guillemets, enregistre, recharge la page.
+   ================================================================== */
+const CONFIG = {
+
+  // --- Identite du salon ---
+  nom: "Maison Léo",
+  metier: "Salon de coiffure · Paris 11e",
+  slogan: "Coupe, barbe et couleur. Une coupe nette, un accueil simple, sans chichi.",
+  note: "Sur rendez-vous ou sans · Du mardi au samedi",
+
+  // --- Contact ---
+  telephone: "01 23 45 67 89",          // affiche sur le site et bouton Appeler
+  whatsapp: "33612345678",              // format international, sans + ni 0 (33 = France)
+  adresse: "12 rue des Lilas, 75011 Paris",
+  maps: "https://www.google.com/maps/search/?api=1&query=12+rue+des+Lilas+75011+Paris",
+
+  // --- Couleur d'accent (boutons, prix, petits titres) ---
+  accent: "#c8963e",
+
+  // --- Photos (mets tes propres images a la place, meme nom de fichier) ---
+  photos: {
+    hero: "hero.jpg",
+    galerie: ["galerie-1.jpg", "galerie-2.jpg", "galerie-3.jpg"]
+  },
+
+  // --- Prestations et tarifs ---
+  prestations: [
+    { nom: "Coupe femme",      prix: "32 €", duree: "45 min",   desc: "Diagnostic, shampoing, coupe et brushing." },
+    { nom: "Coupe homme",      prix: "20 €", duree: "30 min",   desc: "Ciseaux ou tondeuse, dégradé net." },
+    { nom: "Coupe + barbe",    prix: "30 €", duree: "45 min",   desc: "Coupe homme et taille de barbe." },
+    { nom: "Couleur",          prix: "55 €", duree: "1 h 30",   desc: "Couleur globale, patine et soin." },
+    { nom: "Balayage",         prix: "85 €", duree: "2 h",      desc: "Mèches travaillées, effet naturel." },
+    { nom: "Brushing",         prix: "18 €", duree: "20 min",   desc: "Mise en forme au séchoir." },
+    { nom: "Barbe seule",      prix: "12 €", duree: "15 min",   desc: "Taille et contours au rasoir." },
+    { nom: "Shampoing + soin", prix: "10 €", duree: "15 min",   desc: "Shampoing doux et soin hydratant." }
+  ],
+  mentionPrix: "Tarifs indicatifs : ils peuvent varier selon la longueur et le temps passé.",
+
+  // --- Horaires (le jour actuel se met en évidence tout seul) ---
+  horaires: [
+    { jour: "Lundi",    heures: "Fermé" },
+    { jour: "Mardi",    heures: "9h30 – 19h" },
+    { jour: "Mercredi", heures: "9h30 – 19h" },
+    { jour: "Jeudi",    heures: "9h30 – 19h" },
+    { jour: "Vendredi", heures: "9h30 – 19h" },
+    { jour: "Samedi",   heures: "9h – 18h" },
+    { jour: "Dimanche", heures: "Fermé" }
+  ],
+
+  // --- Avis clients ---
+  avis: [
+    { texte: "« Coupe parfaite et accueil au top. Je ne vais plus ailleurs. »", auteur: "Camille D." },
+    { texte: "« Ils ont compris exactement ce que je voulais, sans attendre. »", auteur: "Yassine B." },
+    { texte: "« Enfin un salon qui écoute. Des prix honnêtes. »", auteur: "Léa M." }
+  ],
+
+  // --- Mentions en bas de page ---
+  mentions: "Site de démonstration · Salon fictif · SIREN, mentions légales à remplacer par les vraies."
+};
+
+/* ==================================================================
+   Rien à toucher en dessous : c'est ce qui affiche le CONFIG.
+   ================================================================== */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  // Couleur d'accent
+  document.documentElement.style.setProperty("--accent", CONFIG.accent);
+  document.title = CONFIG.nom + " — " + CONFIG.metier;
+
+  // Liens
+  var telHref = "tel:" + CONFIG.telephone.replace(/s/g, "");
+  var waHref = "https://wa.me/" + CONFIG.whatsapp.replace(/D/g, "") +
+    "?text=" + encodeURIComponent("Bonjour, je voudrais prendre rendez-vous au " + CONFIG.nom + ".");
+  var hrefs = { tel: telHref, whatsapp: waHref, maps: CONFIG.maps };
+  $$("[data-bind-href]").forEach(function (el) {
+    var h = hrefs[el.getAttribute("data-bind-href")];
+    if (h) el.setAttribute("href", h);
+  });
+
+  // Textes simples
+  $$("[data-bind]").forEach(function (el) {
+    var v = CONFIG[el.getAttribute("data-bind")];
+    if (v !== undefined && v !== null) el.textContent = v;
+  });
+
+  // Fond du hero
+  if (CONFIG.photos && CONFIG.photos.hero) {
+    $("#hero-bg").style.backgroundImage = 'url("' + CONFIG.photos.hero + '")';
+  }
+
+  // Prestations
+  var pl = $("#prestations-list");
+  CONFIG.prestations.forEach(function (p) {
+    var card = document.createElement("article");
+    card.className = "card";
+
+    var top = document.createElement("div");
+    top.className = "top";
+
+    var h = document.createElement("h3");
+    h.textContent = p.nom;
+    top.appendChild(h);
+
+    if (p.prix) {
+      var pr = document.createElement("span");
+      pr.className = "prix";
+      pr.textContent = p.prix;
+      top.appendChild(pr);
+    }
+    card.appendChild(top);
+
+    if (p.duree) {
+      var du = document.createElement("p");
+      du.className = "duree";
+      du.textContent = p.duree;
+      card.appendChild(du);
+    }
+    if (p.desc) {
+      var de = document.createElement("p");
+      de.className = "desc";
+      de.textContent = p.desc;
+      card.appendChild(de);
+    }
+    pl.appendChild(card);
+  });
+
+  // Galerie
+  var gl = $("#galerie-list");
+  if (CONFIG.photos && CONFIG.photos.galerie) {
+    CONFIG.photos.galerie.forEach(function (src, i) {
+      var img = document.createElement("img");
+      img.src = src;
+      img.loading = "lazy";
+      img.alt = CONFIG.nom + " — réalisation " + (i + 1);
+      gl.appendChild(img);
+    });
+  }
+
+  // Horaires, avec le jour actuel en surbrillance
+  var jours = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+  var today = jours[new Date().getDay()];
+  var hl = $("#horaires-list");
+  CONFIG.horaires.forEach(function (h) {
+    var li = document.createElement("li");
+    if (h.jour === today) li.className = "today";
+    var a = document.createElement("span");
+    a.textContent = h.jour;
+    var b = document.createElement("span");
+    b.textContent = h.heures;
+    li.appendChild(a);
+    li.appendChild(b);
+    hl.appendChild(li);
+  });
+
+  // Avis
+  var al = $("#avis-list");
+  CONFIG.avis.forEach(function (a) {
+    var card = document.createElement("article");
+    card.className = "avis-card";
+    var p = document.createElement("p");
+    p.textContent = a.texte;
+    var s = document.createElement("span");
+    s.textContent = a.auteur;
+    card.appendChild(p);
+    card.appendChild(s);
+    al.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>
