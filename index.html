@@ -232,8 +232,8 @@ const CONFIG = {
   document.title = CONFIG.nom + " — " + CONFIG.metier;
 
   // Liens
-  var telHref = "tel:" + CONFIG.telephone.replace(/s/g, "");
-  var waHref = "https://wa.me/" + CONFIG.whatsapp.replace(/D/g, "") +
+  var telHref = "tel:" + CONFIG.telephone.replace(/\s/g, "");
+  var waHref = "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") +
     "?text=" + encodeURIComponent("Bonjour, je voudrais prendre rendez-vous au " + CONFIG.nom + ".");
   var hrefs = { tel: telHref, whatsapp: waHref, maps: CONFIG.maps };
   $$("[data-bind-href]").forEach(function (el) {
